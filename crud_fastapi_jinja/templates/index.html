@@ -1,23 +1,30 @@
 {% extends "base.html" %}
+
 {% block title %}Lista de Itens{% endblock %}
+
 {% block content %}
 <h2>Itens Cadastrados</h2>
+
 {% if itens %}
 <table>
-<tr>
-<th>ID</th><th>Nome</th><th>Descrição</th><th>Ações</th>
-</tr>
-{% for item in itens %}
-<tr>
-<td>{{ item.id }}</td>
-<td>{{ item.nome }}</td>
-<td>{{ item.descricao }}</td>
-<td>
-<a href="/editar/{{ item.id }}">Editar</a> |
-<a href="/deletar/{{ item.id }}">Excluir</a>
-</td>
-</tr>
-{% endfor %}
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Ações</th>
+    </tr>
+    
+    {% for item in itens %}
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.nome }}</td>
+        <td>{{ item.descricao }}</td>
+        <td>
+            <a href="/editar/{{ item.id }}">Editar</a> |
+            <a href="/deletar/{{ item.id }}">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
 </table>
 {% else %}
 <p>Nenhum item cadastrado ainda.</p>
